@@ -2,25 +2,33 @@ import SwiftUI
 
 struct ContentView: View {
     @State private var counter = 0
-
+    
     var body: some View {
         VStack(spacing: 20) {
             Text("Hello from God Agent!")
-                .font(.title)
+                .font(.largeTitle)
                 .padding()
-
+            
             Text("Counter: \(counter)")
-                .font(.headline)
-
+                .font(.title)
+            
             HStack(spacing: 40) {
                 Button(action: { counter -= 1 }) {
-                    Image(systemName: "minus.circle.fill")
-                        .font(.largeTitle)
+                    Text("-")
+                        .font(.title)
+                        .frame(width: 60, height: 60)
+                        .background(Color.red.opacity(0.7))
+                        .foregroundColor(.white)
+                        .cornerRadius(30)
                 }
-
+                
                 Button(action: { counter += 1 }) {
-                    Image(systemName: "plus.circle.fill")
-                        .font(.largeTitle)
+                    Text("+")
+                        .font(.title)
+                        .frame(width: 60, height: 60)
+                        .background(Color.green.opacity(0.7))
+                        .foregroundColor(.white)
+                        .cornerRadius(30)
                 }
             }
         }
@@ -28,8 +36,11 @@ struct ContentView: View {
     }
 }
 
-struct ContentView_Previews: PreviewProvider {
-    static var previews: some View {
-        ContentView()
+@main
+struct GodAgentTestApp: App {
+    var body: some Scene {
+        WindowGroup {
+            ContentView()
+        }
     }
 }
