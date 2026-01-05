@@ -7,20 +7,24 @@ struct ContentView: View {
         VStack(spacing: 20) {
             Text("Hello from God Agent!")
                 .font(.title)
-                .padding()
-
-            Text("Counter: \(counter)")
-                .font(.headline)
-
             HStack(spacing: 40) {
                 Button(action: { counter -= 1 }) {
-                    Image(systemName: "minus.circle.fill")
+                    Text("-")
                         .font(.largeTitle)
+                        .frame(width: 60, height: 60)
+                        .background(Color.red.opacity(0.7))
+                        .foregroundColor(.white)
+                        .clipShape(Circle())
                 }
-
+                Text("\(counter)")
+                    .font(.largeTitle)
                 Button(action: { counter += 1 }) {
-                    Image(systemName: "plus.circle.fill")
+                    Text("+")
                         .font(.largeTitle)
+                        .frame(width: 60, height: 60)
+                        .background(Color.green.opacity(0.7))
+                        .foregroundColor(.white)
+                        .clipShape(Circle())
                 }
             }
         }
@@ -28,8 +32,11 @@ struct ContentView: View {
     }
 }
 
-struct ContentView_Previews: PreviewProvider {
-    static var previews: some View {
-        ContentView()
+@main
+struct GodAgentTestApp: App {
+    var body: some Scene {
+        WindowGroup {
+            ContentView()
+        }
     }
 }

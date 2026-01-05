@@ -1,18 +1,13 @@
-// swift-tools-version:5.9
+// swift-tools-version: 5.9
 import PackageDescription
 
 let package = Package(
     name: "GodAgentTest",
-    platforms: [
-        .macOS(.v13)
-    ],
-    products: [
-        .executable(name: "GodAgentTest", targets: ["GodAgentTest"])
-    ],
+    platforms: [.macOS(.v13)],
     targets: [
         .executableTarget(
             name: "GodAgentTest",
-            dependencies: []
+            path: "."
         )
     ]
 )
